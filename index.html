@@ -8,11 +8,11 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
-<link rel="stylesheet" href="../shared/app.css">
+<link rel="stylesheet" href="shared/app.css">
 </head>
 <body>
 <header class="app-header">
-  <div class="brand"><img src="../shared/assets/logo-accad.png" alt="" width="42" height="42"><div><strong>ACCAD PERCEPTION</strong><small>Perception et reçus</small></div></div>
+  <div class="brand"><img src="shared/assets/logo-accad.png" alt="" width="42" height="42"><div><strong>ACCAD PERCEPTION</strong><small>Perception et reçus</small></div></div>
   <div class="chips" aria-label="État du système"><span id="chip-net" class="chip info">…</span><span id="chip-sync" class="chip info">…</span></div>
 </header>
 <div id="live" class="sr-only" aria-live="polite"></div>
@@ -96,11 +96,11 @@
   </section>
 </main>
 <div id="toasts" aria-live="polite"></div>
-<script src="../shared/config.js"></script>
-<script src="../shared/vendor/qrcode.js"></script>
-<script src="../shared/core.js"></script>
-<script src="../shared/sync.js"></script>
-<script src="../shared/receipt.js"></script>
+<script src="shared/config.js"></script>
+<script src="shared/vendor/qrcode.js"></script>
+<script src="shared/core.js"></script>
+<script src="shared/sync.js"></script>
+<script src="shared/receipt.js"></script>
 <script src="app.js"></script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
 </body>
