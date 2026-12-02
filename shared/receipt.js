@@ -1,5 +1,5 @@
 /* ACCAD PERCEPTION — reçu 80 mm : même image à l'écran, en PDF, à l'impression thermique et au partage.
-   Format repris d'ACCAD TRACE (largeur 576 px = 80 mm à 203 dpi, en-tête officiel, QR, PDF image) ; contenu adapté à la perception.
+   Format thermique 80 mm ACCAD (largeur 576 px = 80 mm à 203 dpi, QR, PDF image).
    Le QR ne contient que la référence du reçu. */
 (function (root) {
   'use strict';
