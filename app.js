@@ -91,7 +91,7 @@
         const dup = await findLocalDuplicate(op);
         if (dup) { A.ui.notify('Cette perception existe déjà (même agence, même numéro E, même date). Consultez l’historique.', 'error'); return; }
         op.empreinte = A.fingerprint(op);
-        const view = { id: op.id, agence: state.agence.noms, numeroE: op.numeroE, dateE: op.dateE, dossier: t.dossier, montant: op.montant, dateOp: op.dateOp, heure: op.heure };
+        const view = { id: op.id, idAgence: op.idAgence, idTarif: op.idTarif, empreinte: op.empreinte, agence: state.agence.noms, numeroE: op.numeroE, dateE: op.dateE, dossier: t.dossier, montant: op.montant, dateOp: op.dateOp, heure: op.heure };
         await A.outbox.add({ id: op.id, type: 'operation', payload: op, view });   // écrit sur l'appareil AVANT tout envoi
         resetForm(); await showReceipt(view);
         A.ui.notify(A.net.online ? 'Perception enregistrée.' : 'Perception enregistrée sur l’appareil. Elle sera envoyée dès le retour du réseau.', 'success');

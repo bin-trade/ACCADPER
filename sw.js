@@ -1,6 +1,6 @@
 /* ACCAD PERCEPTION — service worker : l'application s'ouvre sans réseau.
    (Les opérations métier sont dans IndexedDB, jamais dans ce cache.) Changer CACHE à chaque mise à jour publiée. */
-const CACHE = 'accadp-perception-1.0.0';
+const CACHE = 'accadp-perception-1.0.3';
 const FILES = ['./', 'index.html', 'offline.html', 'manifest.json', 'app.js', 'assets/icon-192.png', 'assets/icon-512.png', 'assets/icon-maskable-512.png',
   'shared/app.css', 'shared/config.js', 'shared/core.js', 'shared/sync.js', 'shared/receipt.js', 'shared/vendor/qrcode.js', 'shared/assets/logo-accad.png'];
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES))); });
