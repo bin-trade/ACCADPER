@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ACCAD PERCEPTION</title>
+<meta name="theme-color" content="#0b5f86">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="../shared/app.css">
+</head>
+<body>
+<header class="app-header">
+  <div class="brand"><img src="../shared/assets/logo-accad.png" alt="" width="42" height="42"><div><strong>ACCAD PERCEPTION</strong><small>Perception et reçus</small></div></div>
+  <div class="chips" aria-label="État du système"><span id="chip-net" class="chip info">…</span><span id="chip-sync" class="chip info">…</span></div>
+</header>
+<div id="live" class="sr-only" aria-live="polite"></div>
+<div class="tabs" role="tablist" aria-label="Sections">
+  <button role="tab" id="tab-perception" aria-selected="true" aria-controls="view-perception" data-view="perception">Perception</button>
+  <button role="tab" id="tab-historique" aria-selected="false" aria-controls="view-historique" data-view="historique">Historique</button>
+  <button role="tab" id="tab-agences" aria-selected="false" aria-controls="view-agences" data-view="agences">Agences</button>
+</div>
+<main>
+  <section class="card" aria-label="Synchronisation">
+    <div class="row" style="margin-top:0;align-items:center;justify-content:space-between">
+      <div><strong id="sync-text">Synchronisation…</strong><br><small id="sync-detail" class="muted"></small></div>
+      <button id="btn-sync" class="secondary small" type="button" style="flex:0 0 auto">Synchroniser</button>
+    </div>
+    <div id="sync-alert"></div>
+  </section>
+
+  <section id="view-perception" role="tabpanel" aria-labelledby="tab-perception">
+    <div id="form-card" class="card">
+      <h1>Nouvelle perception</h1>
+      <p id="ref-empty" class="alert alert-warn" hidden>Aucune donnée chargée. Connectez-vous une première fois à Internet pour charger les agences et les tarifs.</p>
+      <label for="agence-q" id="agence-label">Agence</label>
+      <div class="combo">
+        <input id="agence-q" type="text" role="combobox" aria-expanded="false" aria-controls="agence-list" aria-autocomplete="list" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Tapez le nom de l’agence">
+        <ul id="agence-list" role="listbox" aria-labelledby="agence-label" hidden></ul>
+      </div>
+      <div id="agence-picked" class="alert alert-info" hidden></div>
+      <label for="numero-e">Numéro E</label>
+      <input id="numero-e" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30" placeholder="Ex. E1234L">
+      <label for="date-e">Date du E</label>
+      <input id="date-e" type="date">
+      <label for="type-dossier">Type de dossier</label>
+      <select id="type-dossier"><option value="">Choisir…</option></select>
+      <section class="summary" aria-live="polite" aria-label="Récapitulatif avant validation">
+        <strong>Vérifiez avant de valider</strong>
+        <dl class="details">
+          <dt>Agence</dt><dd id="s-agence">—</dd>
+          <dt>Numéro E</dt><dd id="s-numero">—</dd>
+          <dt>Date du E</dt><dd id="s-date">—</dd>
+          <dt>Type de dossier</dt><dd id="s-type">—</dd>
+        </dl>
+        <small class="muted">Tarif à percevoir</small><b id="s-montant" class="amount">—</b>
+      </section>
+      <div id="form-errors" class="alert alert-warn" hidden></div>
+      <div class="row"><button id="btn-valider" type="button" disabled>Valider la perception</button></div>
+    </div>
+
+    <div id="receipt-card" class="card" hidden>
+      <h1>Reçu</h1>
+      <p id="receipt-status"></p>
+      <div id="receipt-wrap" class="receipt-wrap"></div>
+      <div class="row no-print">
+        <button id="btn-print" type="button">Imprimer</button>
+        <button id="btn-share" type="button" class="secondary">Partager (PDF)</button>
+        <button id="btn-retry" type="button" class="secondary" hidden>Réessayer l’envoi</button>
+      </div>
+      <div class="row"><button id="btn-new" type="button" class="secondary">Nouvelle perception</button></div>
+    </div>
+  </section>
+
+  <section id="view-historique" role="tabpanel" aria-labelledby="tab-historique" hidden>
+    <div class="card">
+      <h1>Historique</h1>
+      <label for="hist-q">Rechercher (agence, numéro E, date, identifiant)</label>
+      <input id="hist-q" type="search" autocomplete="off" placeholder="Ex. E1234L, 01/12/2026, nom d’agence…">
+      <p id="hist-count" class="muted"></p>
+      <ul id="hist-list" class="list"></ul>
+      <div class="row"><button id="hist-more" type="button" class="secondary" hidden>Afficher plus</button></div>
+    </div>
+  </section>
+
+  <section id="view-agences" role="tabpanel" aria-labelledby="tab-agences" hidden>
+    <div class="card">
+      <h1>Répertoire des agences</h1>
+      <label for="ag-q">Rechercher une agence</label>
+      <input id="ag-q" type="search" autocomplete="off" placeholder="Nom de l’agence">
+      <p id="ag-count" class="muted"></p>
+      <ul id="ag-list" class="list"></ul>
+      <p class="muted"><small>La création et la modification des agences se font dans le dashboard.</small></p>
+    </div>
+  </section>
+</main>
+<div id="toasts" aria-live="polite"></div>
+<script src="../shared/config.js"></script>
+<script src="../shared/vendor/qrcode.js"></script>
+<script src="../shared/core.js"></script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/receipt.js"></script>
+<script src="app.js"></script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+</body>
+</html>
